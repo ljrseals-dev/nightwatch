@@ -1,0 +1,21 @@
+{
+  "shift": {"start": "22:00", "end": "06:00"},
+  "base_interval": 300, "max_interval": 900, "alert_interval": 60,
+  "confirm": 2, "remind_hours": 4, "max_alerts_per_hour": 20,
+  "duty_log": "nightwatch.log.jsonl", "heartbeat_file": "nightwatch.heartbeat",
+  "report_path": "handoff.md",
+  "notify": {"webhook": "", "email": null},
+  "remediation_enabled": false,
+  "remediation": {"service:nginx": {"cmd": ["systemctl", "restart", "nginx"], "cooldown_min": 30, "max_per_shift": 2}},
+  "checks": [
+    {"type": "disk", "path": "/", "warn": 85, "crit": 95},
+    {"type": "memory"},
+    {"type": "load"},
+    {"type": "service", "unit": "nginx"},
+    {"type": "tcp", "host": "127.0.0.1", "port": 22, "name": "ssh"},
+    {"type": "http", "url": "https://example.com/health", "name": "site"},
+    {"type": "cert", "host": "example.com"},
+    {"type": "file_age", "path": "/var/backups/nightly.tar.gz", "warn_h": 26, "crit_h": 50},
+    {"type": "log", "path": "/var/log/syslog", "pattern": "(?i)error|oom-kill", "warn": 1, "crit": 10}
+  ]
+}
